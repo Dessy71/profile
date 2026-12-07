@@ -1,0 +1,273 @@
+From a8f317f66bfcba681632c2cfc15d04bbb184a88c Mon Sep 17 00:00:00 2001
+From: Desmond Antwi <desmondantwi07@gmail.com>
+Date: Mon, 7 Dec 2026 05:22:33 +0000
+Subject: [PATCH] Add TributeTrack and bump projects shipped to 9
+
+TributeTrack is live at tribute-track.vercel.app: funeral donation
+management for Ghanaian families (live dashboard, cash/MoMo/bank capture,
+portable A7 acknowledgement receipts, PIN-gated booth access, audit log).
+
+- src/template.html: hero meta '8 -> 9 projects shipped' and the
+  'Projects shipped end-to-end' stat counter data-to="9".
+- src/template.html: new TributeTrack case-study card, first in the grid,
+  using the brand banner as its preview art.
+- src/assets/img/tributetrack.webp: 1080px banner, trimmed and optimised.
+- site/index.html: rebuilt with node build.mjs.
+---
+ site/index.html                  |  31 ++++++++++++++++++++++++++++---
+ src/assets/img/tributetrack.webp | Bin 0 -> 6730 bytes
+ src/template.html                |  29 +++++++++++++++++++++++++++--
+ 3 files changed, 55 insertions(+), 5 deletions(-)
+ create mode 100644 src/assets/img/tributetrack.webp
+
+diff --git a/site/index.html b/site/index.html
+index b640729..19bc146 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -1,6 +1,6 @@
+ <!--
+   GENERATED FILE — do not edit this one.
+-  Built from src/ by build.mjs on 2026-11-16 13:17 UTC.
++  Built from src/ by build.mjs on 2026-12-07 05:22 UTC.
+ 
+   Edit src/template.html, src/styles.css, src/main.js or src/assets/**,
+   then run:  npm run build      (or: npm run dev  to rebuild on every save)
+@@ -907,7 +907,7 @@ strong{color:var(--ink); font-weight:600}
+ 
+               <ul class="hero__meta reveal">
+                 <li><b>5+</b> years building</li>
+-                <li><b>8</b> projects shipped</li>
++                <li><b>9</b> projects shipped</li>
+                 <li><b>2</b> awards</li>
+               </ul>
+             </div>
+@@ -1034,7 +1034,7 @@ strong{color:var(--ink); font-weight:600}
+                   <article class="stat reveal"><b class="count" data-to="5"
+                       data-suffix="+">0</b><span>Years building for the
+                       web</span></article>
+-                  <article class="stat reveal"><b class="count" data-to="8"
++                  <article class="stat reveal"><b class="count" data-to="9"
+                       data-suffix>0</b><span>Projects shipped
+                       end-to-end</span></article>
+                   <article class="stat reveal"><b class="count" data-to="4"
+@@ -1421,6 +1421,31 @@ strong{color:var(--ink); font-weight:600}
+ 
+             <div class="work-grid" id="workGrid">
+ 
++              <article class="project reveal" data-cat="web"
++                data-title="TributeTrack | Funeral Donation Management"
++                data-kicker="Built for Ghanaian families · 2026"
++                data-role="Product design, full-stack development &amp; print engineering"
++                data-stack="Next.js · Supabase · A7 print receipts · Live dashboard · Audit log"
++                data-link="https://tribute-track.vercel.app/"
++                data-link-label="Open TributeTrack"
++                data-body="TributeTrack records funeral donations as they arrive, prints a personalised acknowledgement for every supporter, and gives family heads live, transparent visibility of every cedi received and spent. Built for the funeral grounds: it runs in the browser of any phone or tablet and prints true-size A7 cards on battery-powered thermal printers, so nothing depends on mains power."
++                data-highlights="Live dashboard: totals by day, method and recipient|Cash, MoMo and bank transfers captured with transaction IDs and sending numbers|Portable A7 acknowledgement receipt printed for every donor at the booth|Controlled family access: each representative signs in with their own PIN, every action is logged|Private live display link mirrors collections to a TV, laptop or phone|Automatic receipt numbering, voids require a reason|Final financial report plus an Excel donor list for thank-you calls|Only one person records at a time, so the books never double count">
++                <div class="project__media"><img src="data:image/webp;base64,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"
++                    width="1080" height="542" loading="lazy" decoding="async"
++                    alt="TributeTrack funeral donation management brand mark and tagline"><span
++                    class="project__badge">Live</span></div>
++                <div class="project__body">
++                  <div class="project__meta"><span>Web
++                      app</span><span>Fintech</span><span>2026</span></div>
++                  <h3>TributeTrack | Funeral Donation Management</h3>
++                  <p>Every contribution, accounted for: cash, MoMo and bank gifts,
++                    printed A7 receipts at the booth and a live dashboard the
++                    whole family can see.</p>
++                  <span class="project__more">Read case study <i
++                      aria-hidden="true">→</i></span>
++                </div>
++              </article>
++
+               <article class="project reveal" data-cat="web community"
+                 data-title="BILMAP | Heat Map Incident System"
+                 data-kicker="Capstone project · React · OpenAI"
+diff --git a/src/assets/img/tributetrack.webp b/src/assets/img/tributetrack.webp
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc0088027f444ea0a694401416a062c54f9d9374
+GIT binary patch
+literal 6730
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/template.html b/src/template.html
+index f7875a2..0a536f3 100644
+--- a/src/template.html
++++ b/src/template.html
+@@ -180,7 +180,7 @@
+ 
+               <ul class="hero__meta reveal">
+                 <li><b>5+</b> years building</li>
+-                <li><b>8</b> projects shipped</li>
++                <li><b>9</b> projects shipped</li>
+                 <li><b>2</b> awards</li>
+               </ul>
+             </div>
+@@ -307,7 +307,7 @@
+                   <article class="stat reveal"><b class="count" data-to="5"
+                       data-suffix="+">0</b><span>Years building for the
+                       web</span></article>
+-                  <article class="stat reveal"><b class="count" data-to="8"
++                  <article class="stat reveal"><b class="count" data-to="9"
+                       data-suffix>0</b><span>Projects shipped
+                       end-to-end</span></article>
+                   <article class="stat reveal"><b class="count" data-to="4"
+@@ -694,6 +694,31 @@
+ 
+             <div class="work-grid" id="workGrid">
+ 
++              <article class="project reveal" data-cat="web"
++                data-title="TributeTrack | Funeral Donation Management"
++                data-kicker="Built for Ghanaian families · 2026"
++                data-role="Product design, full-stack development &amp; print engineering"
++                data-stack="Next.js · Supabase · A7 print receipts · Live dashboard · Audit log"
++                data-link="https://tribute-track.vercel.app/"
++                data-link-label="Open TributeTrack"
++                data-body="TributeTrack records funeral donations as they arrive, prints a personalised acknowledgement for every supporter, and gives family heads live, transparent visibility of every cedi received and spent. Built for the funeral grounds: it runs in the browser of any phone or tablet and prints true-size A7 cards on battery-powered thermal printers, so nothing depends on mains power."
++                data-highlights="Live dashboard: totals by day, method and recipient|Cash, MoMo and bank transfers captured with transaction IDs and sending numbers|Portable A7 acknowledgement receipt printed for every donor at the booth|Controlled family access: each representative signs in with their own PIN, every action is logged|Private live display link mirrors collections to a TV, laptop or phone|Automatic receipt numbering, voids require a reason|Final financial report plus an Excel donor list for thank-you calls|Only one person records at a time, so the books never double count">
++                <div class="project__media"><img src="assets/img/tributetrack.webp"
++                    width="1080" height="542" loading="lazy" decoding="async"
++                    alt="TributeTrack funeral donation management brand mark and tagline"><span
++                    class="project__badge">Live</span></div>
++                <div class="project__body">
++                  <div class="project__meta"><span>Web
++                      app</span><span>Fintech</span><span>2026</span></div>
++                  <h3>TributeTrack | Funeral Donation Management</h3>
++                  <p>Every contribution, accounted for: cash, MoMo and bank gifts,
++                    printed A7 receipts at the booth and a live dashboard the
++                    whole family can see.</p>
++                  <span class="project__more">Read case study <i
++                      aria-hidden="true">→</i></span>
++                </div>
++              </article>
++
+               <article class="project reveal" data-cat="web community"
+                 data-title="BILMAP | Heat Map Incident System"
+                 data-kicker="Capstone project · React · OpenAI"
